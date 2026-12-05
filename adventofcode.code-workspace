@@ -6,9 +6,16 @@
 		},
 	],
 	"extensions": {
-		"recommendations": [
-			"ms-vscode.powershell"
-		]
+		"recommendations": ["ms-vscode.powershell","ms-python.python","charliermarsh.ruff","usernamehw.errorlens"]
 	},
-	"settings": {}
+	"settings": {
+		"python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+		"[python]": {
+			"editor.defaultFormatter": "charliermarsh.ruff",
+			"editor.formatOnSave": true,
+		},
+		"errorLens.delay": 500,
+		"errorLens.enabledDiagnosticLevels": ["error", "warning"],
+		"python.analysis.typeCheckingMode": "basic"
+    }
 }

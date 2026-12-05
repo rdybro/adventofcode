@@ -14,7 +14,17 @@ These are my solutions for **Advent of Code**.
 | Year | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [2025](https://adventofcode.com/2025) | :star2: | :star2: | :star2: | :star2: | :star2: | :star: | :star: | | :star: | | :star: | :star: |
-| [2026](https://adventofcode.com/2026) | | | | | | | | | | | | |
+| [2026](https://adventofcode.com/2026) | :star2: | :star2: | :star: | | | | | | | | | |
+
+:star: 1 gold star | :star2: 2 gold stars
+
+## Python
+
+The Python automation requires an OS variable set, called `AOC_SESSION_COOKIE.`
+On Windows you can set it with PowerShell like this:
+```
+[Environment]::SetEnvironmentVariable("AOC_SESSION_COOKIE", <cookie>, "User")
+```
 
 ## Links
 

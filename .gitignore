@@ -1,2 +1,6 @@
 # Ignore inputs
 input*.txt
+inputs/
+.venv/
+*.egg-info/
+__pycache__/

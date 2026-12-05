@@ -1,0 +1,21 @@
+[project]
+name = "adventofcode"
+version = "0.1.0"
+requires-python = ">=3.14.2"
+dependencies = ["requests"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["aoc"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N", "A"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
