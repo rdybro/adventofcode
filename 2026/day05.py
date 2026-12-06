@@ -5,7 +5,6 @@ from collections import deque
 from aoc import get_example_input, get_input, get_year_and_day
 
 YEAR, DAY = get_year_and_day(__file__)
-WAYPOINTS_PATTERN = "roygbv"
 
 
 def data_parse(data: str):
@@ -51,7 +50,19 @@ def part1(data):
 
 
 def part2(data):
-    return "N/A"
+    possible_numbers = set()
+    queue = deque()
+    for button in data:
+        queue.append((0, button))
+    while queue:
+        key = queue.popleft()
+        if key not in possible_numbers:
+            possible_numbers.add(key)
+            new_value = button_press(key[0], key[1])
+            if new_value < 10000:
+                for button in data:
+                    queue.append((new_value, button))
+    return sum({t[0] for t in possible_numbers})
 
 
 def main() -> None:
