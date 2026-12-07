@@ -1,10 +1,7 @@
-import argparse
 import math
 from collections import Counter
 
-from aoc import get_example_input, get_input, get_year_and_day
-
-YEAR, DAY = get_year_and_day(__file__)
+from aoc import run
 
 
 def data_parse(data: str):
@@ -21,26 +18,5 @@ def part2(data):
     return math.prod(int(key) for key, _ in least_common_ids)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "part",
-        nargs="?",
-        type=int,
-        choices=[1, 2],
-        help="only run this part (default: both)",
-    )
-    parser.add_argument("-e", "--example", action="store_true", help="use example-input")
-    args = parser.parse_args()
-
-    text = get_example_input(YEAR, DAY) if args.example else get_input(YEAR, DAY)
-    data = data_parse(text)
-
-    if args.part in (None, 1):
-        print("Part 1:", part1(data))
-    if args.part in (None, 2):
-        print("Part 2:", part2(data))
-
-
 if __name__ == "__main__":
-    main()
+    run(__file__, data_parse, part1, part2)
