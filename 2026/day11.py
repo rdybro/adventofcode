@@ -37,5 +37,32 @@ def part1(data):
     return acc
 
 
+def evaluate(acc, condition, condition_value):
+    if not condition:
+        return True
+    elif condition == "<":
+        return acc < condition_value
+    elif condition == ">":
+        return acc > condition_value
+
+
+def part2(data):
+    # Works on example data, but is way too slow on real data
+    accs = {2026}
+    for operator, value, condition, condition_value in reversed(data):
+        new_accs = set()
+        for acc in accs:
+            if not evaluate(acc, condition, condition_value):
+                new_accs.add(acc)
+            if operator == "+":
+                candidate = acc - value
+            elif operator == "-":
+                candidate = value - acc
+            if evaluate(candidate, condition, condition_value):
+                new_accs.add(candidate)
+        accs = new_accs
+    return len(accs)
+
+
 if __name__ == "__main__":
-    run(__file__, data_parse, part1)
+    run(__file__, data_parse, part1, part2)
