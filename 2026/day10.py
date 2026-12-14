@@ -1,6 +1,5 @@
 from collections import deque
 
-
 from aoc import run
 
 
